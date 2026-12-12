@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notre matériel — URHUS AUTO · Detailing automobile à domicile</title>
+<meta name="description" content="Le matériel professionnel URHUS AUTO : abri de travail, aspiration, nettoyeur haute pression, microfibres et produits adaptés. Tout vient jusqu'à vous, à Melun et en Île-de-France.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.urhusauto.fr/materiel.html">
+<link rel="icon" type="image/png" href="assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Outfit:wght@300;400;500;600&family=Inter+Tight:wght@800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#d4111c;--rouge-vif:#ff2230;--noir:#0b0b0d;--gris:#9a9a9f;--gut:clamp(20px,5vw,80px);
+  --glass-fill:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.06) 42%,rgba(255,255,255,.035));
+  --glass-rim:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.14);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--noir);color:#fff;font-family:'Outfit',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut);}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Unbounded',sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:-.01em;}
+.logo img{height:40px;width:auto;border-radius:6px;}
+.logo .r{color:var(--rouge);}
+.back{padding:11px 20px;border-radius:999px;font-weight:600;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+  background:var(--glass-fill);border:1px solid rgba(255,255,255,.16);box-shadow:var(--glass-rim);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);transition:background .3s;}
+.back:hover{background:linear-gradient(180deg,#ff3a45,#c80f19);}
+main{flex:1;padding:clamp(40px,7vh,90px) var(--gut) clamp(60px,9vh,110px);
+  background:radial-gradient(45% 40% at 8% 12%,rgba(212,17,28,.15),transparent 70%);}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:clamp(36px,5vw,70px);}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(300px,1fr) 2.2fr;align-items:start;}.intro{position:sticky;top:40px;}}
+.kicker{display:flex;align-items:center;gap:14px;font-family:'Space Mono',ui-monospace,monospace;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge-vif);margin-bottom:22px;}
+.kicker::before{content:"";width:40px;height:1px;background:var(--rouge);}
+h1{font-family:'Inter Tight','Outfit',sans-serif;font-weight:800;font-size:clamp(2.1rem,2.7vw,2.9rem);line-height:.98;letter-spacing:-.045em;text-transform:uppercase;}
+h1 .r{color:var(--rouge-vif);}
+.intro p{margin-top:22px;font-size:clamp(1rem,1.3vw,1.12rem);font-weight:300;line-height:1.7;color:rgba(255,255,255,.78);}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,26px);}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);}}
+.item{display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);}
+.item.in{opacity:1;transform:none;}
+.media{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#17171a;border:1px solid rgba(255,255,255,.08);}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.media .play{position:absolute;inset:0;z-index:2;display:none;place-items:center;border:0;background:rgba(11,11,13,.25);cursor:pointer;}
+.media .play span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(11,11,13,.6);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+.media .play svg{width:20px;height:20px;margin-left:3px;fill:#fff;}
+.media.blocked .play{display:grid;}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,11,13,.45));pointer-events:none;}
+.num{position:absolute;top:12px;left:12px;z-index:1;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.06em;padding:4px 9px;border-radius:999px;
+  background:rgba(11,11,13,.55);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+.item h2{font-family:'Outfit',sans-serif;font-weight:600;font-size:clamp(.82rem,1.15vw,.98rem);letter-spacing:.06em;text-transform:uppercase;text-align:center;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--rouge);}
+.item p{font-size:clamp(.84rem,1.05vw,.95rem);font-weight:300;line-height:1.55;color:rgba(255,255,255,.66);text-align:center;}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;}
+.cta{display:inline-block;padding:17px 32px;border-radius:999px;font-family:'Inter Tight','Outfit',sans-serif;font-weight:800;font-size:.98rem;text-transform:uppercase;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#ff3a45 0%,#d4111c 55%,#b20d17 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px rgba(212,17,28,.35);transition:transform .3s;}
+.cta:hover{transform:translateY(-3px);}
+.cta.wa{background:var(--glass-fill);border:1px solid rgba(255,255,255,.16);box-shadow:var(--glass-rim);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.08em;}
+footer{padding:22px var(--gut);border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:#6a6a70;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
+footer a:hover{color:#fff;}
+.fade{opacity:0;transform:translateY(24px);animation:up 1s cubic-bezier(.16,1,.3,1) forwards;}
+@keyframes up{to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.fade,.item{animation:none;opacity:1;transform:none;transition:none;}}
+@media(max-width:520px){.logo span{display:none;}.item p{display:none;}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html" class="logo"><img src="assets/images/logo.png" alt="URHUS AUTO"><span><span class="r">URHUS</span> AUTO</span></a>
+  <a href="index.html" class="back">← Retour au site</a>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="intro fade">
+      <p class="kicker">Notre matériel</p>
+      <h1>Tout l'équipement,<br><span class="r">jusqu'à vous.</span></h1>
+      <p>Nous venons avec notre propre matériel professionnel, choisi pour chaque surface et chaque étape du nettoyage. À votre domicile, sur votre lieu de travail ou sur place, nous installons tout ce qu'il faut pour un résultat irréprochable.</p>
+      <div class="cta-row">
+        <a href="index.html#formules" class="cta">Réserver mon nettoyage</a>
+        <a href="https://wa.me/33635540220?text=Bonjour%20URHUS%20AUTO%2C%20j%27ai%20une%20question%20sur%20votre%20mat%C3%A9riel." class="cta wa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="item">
+        <div class="media"><span class="num">01</span>
+          <video muted loop playsinline preload="metadata" poster="assets/images/materiel-abri.jpg" aria-label="Tente de travail URHUS AUTO installée au-dessus d'une berline noire"><source src="assets/video/materiel-abri.mp4" type="video/mp4"></video>
+        </div>
+        <h2>Abri de travail</h2>
+        <p>Une tente installée devant votre véhicule pour travailler à l'ombre ou à l'abri de la pluie.</p>
+      </article>
+      <article class="item">
+        <div class="media"><span class="num">02</span>
+          <video muted loop playsinline preload="metadata" poster="assets/images/materiel-aspiration.jpg" aria-label="Aspiration des sièges et des tapis d'une voiture"><source src="assets/video/materiel-aspiration.mp4" type="video/mp4"></video>
+        </div>
+        <h2>Aspiration</h2>
+        <p>Un aspirateur professionnel pour les sièges, les tapis et les recoins de l'habitacle.</p>
+      </article>
+      <article class="item">
+        <div class="media"><span class="num">03</span>
+          <video muted loop playsinline preload="metadata" poster="assets/images/materiel-haute-pression.jpg" aria-label="Lavage d'une voiture au nettoyeur haute pression"><source src="assets/video/materiel-haute-pression.mp4" type="video/mp4"></video>
+        </div>
+        <h2>Haute pression</h2>
+        <p>Un nettoyeur haute pression pour la carrosserie, les jantes et les bas de caisse.</p>
+      </article>
+      <article class="item">
+        <div class="media"><span class="num">04</span>
+          <video muted loop playsinline preload="metadata" poster="assets/images/materiel-microfibres.jpg" aria-label="Nettoyage de la console centrale avec des microfibres"><source src="assets/video/materiel-microfibres.mp4" type="video/mp4"></video>
+        </div>
+        <h2>Microfibres &amp; produits</h2>
+        <p>Des microfibres et des produits adaptés aux cuirs, aux plastiques et aux écrans, pour des finitions sans traces.</p>
+      </article>
+      <article class="item">
+        <div class="media"><span class="num">05</span>
+          <video muted loop playsinline preload="metadata" poster="assets/images/materiel-details.jpg" aria-label="Nettoyage du volant et des aérations"><source src="assets/video/materiel-details.mp4" type="video/mp4"></video>
+        </div>
+        <h2>Le soin du détail</h2>
+        <p>Volant, aérations, commandes : chaque recoin est repris à la main.</p>
+      </article>
+      <article class="item">
+        <div class="media"><span class="num">06</span>
+          <video muted loop playsinline preload="metadata" poster="assets/images/materiel-van.jpg" aria-label="Le van URHUS AUTO et son matériel embarqué"><source src="assets/video/materiel-van.mp4" type="video/mp4"></video>
+        </div>
+        <h2>Un van équipé</h2>
+        <p>Notre utilitaire transporte tout le nécessaire : à domicile, au travail ou sur place.</p>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© <span id="y">2026</span> URHUS AUTO — Tous droits réservés.</span>
+  <span><a href="tel:+33635540220">+33 6 35 54 02 20</a> · <a href="mailto:urhusauto@gmail.com">urhusauto@gmail.com</a></span>
+</footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const it=e.target,v=it.querySelector('video');
+    if(e.isIntersecting){it.classList.add('in');if(v&&!reduce)start(v);}
+    else if(v){v.pause();}
+  }),{threshold:.25});
+  // lecture automatique (muette) ; si l'appareil la bloque (mode économie d'énergie…), un bouton lecture apparaît
+  function start(v){
+    v.muted=true;v.defaultMuted=true;
+    const m=v.closest('.media'),p=v.play();
+    if(p&&p.then)p.then(()=>m.classList.remove('blocked')).catch(()=>m.classList.add('blocked'));
+  }
+  document.querySelectorAll('.media').forEach(m=>{
+    const v=m.querySelector('video');if(!v)return;
+    const b=document.createElement('button');b.type='button';b.className='play';b.setAttribute('aria-label','Lire la vidéo');
+    b.innerHTML='<span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>';
+    b.addEventListener('click',()=>document.querySelectorAll('.media.blocked video').forEach(start));m.appendChild(b); // un seul toucher relance toutes les vidéos
+  });
+  document.querySelectorAll('.item').forEach((it,i)=>{it.style.transitionDelay=(i%3)*90+'ms';io.observe(it);});
+})();
+</script>
+</body>
+</html>

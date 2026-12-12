@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & réservation — URHUS AUTO · Detailing automobile à domicile</title>
+<meta name="description" content="Contactez URHUS AUTO pour réserver un nettoyage automobile, de canapé, de matelas ou de tapis à domicile, à Melun et dans toute l'Île-de-France. Réponse rapide.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.urhusauto.fr/contact.html">
+<link rel="icon" type="image/png" href="assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Outfit:wght@300;400;500;600&family=Inter+Tight:wght@800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#d4111c;--rouge-vif:#ff2230;--noir:#0b0b0d;--charbon:#1a1a1d;--creme:#f4f3f1;--gris:#9a9a9f;--gris-fonce:#6a6a70;--gut:clamp(20px,5vw,80px);
+  --glass-fill:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.06) 42%,rgba(255,255,255,.035));
+  --glass-rim:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.14);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--noir);color:#fff;font-family:'Outfit',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut);}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Unbounded',sans-serif;font-weight:900;font-size:1.05rem;}
+.logo img{height:40px;width:auto;border-radius:6px;}
+.logo .r{color:var(--rouge);}
+.back{padding:11px 20px;border-radius:999px;font-weight:600;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--glass-fill);border:1px solid rgba(255,255,255,.16);box-shadow:var(--glass-rim);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);transition:background .3s;}
+.back:hover{background:linear-gradient(180deg,#ff3a45,#c80f19);}
+main{flex:1;padding:clamp(30px,6vh,70px) var(--gut) clamp(60px,9vh,110px);background:radial-gradient(50% 50% at 0% 100%,rgba(212,17,28,.16),transparent 70%);}
+.inner{max-width:1320px;margin:0 auto;}
+.kicker{display:flex;align-items:center;gap:14px;font-family:'Space Mono',ui-monospace,monospace;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge-vif);margin-bottom:18px;}
+.kicker::before{content:"";width:40px;height:1px;background:var(--rouge);}
+h1{font-family:'Inter Tight','Outfit',sans-serif;font-weight:800;font-size:clamp(2.4rem,6vw,5.6rem);line-height:.92;letter-spacing:-.05em;text-transform:uppercase;}
+h1 .r{color:var(--rouge);}
+.intro{margin-top:18px;max-width:620px;font-size:clamp(1rem,1.4vw,1.15rem);color:rgba(255,255,255,.75);}
+.grid{display:grid;gap:clamp(36px,5vw,70px);margin-top:clamp(36px,5vw,60px);}
+@media(min-width:900px){.grid{grid-template-columns:.9fr 1.1fr;align-items:start;}}
+.ci{display:flex;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.ci:first-child{padding-top:0;}
+.ico{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;color:#fff;
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.16);box-shadow:var(--glass-rim);}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ci h2{font-weight:500;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-bottom:4px;}
+.ci p,.ci a{font-weight:500;font-size:1.04rem;color:#fff;transition:color .25s;}
+.ci a:hover{color:var(--rouge-vif);}
+.wa{display:inline-flex;margin-top:26px;padding:16px 30px;border-radius:999px;font-weight:600;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  background:linear-gradient(180deg,#2bd46a,#1a9d4a);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px rgba(26,157,74,.3);transition:transform .3s;}
+.wa:hover{transform:translateY(-3px);}
+.card{background:#fff;color:#0b0b0d;border-radius:24px;padding:clamp(26px,4vw,44px);box-shadow:inset 0 1px 0 #fff,0 30px 70px rgba(0,0,0,.4);}
+.card h2{font-family:'Inter Tight','Outfit',sans-serif;font-weight:800;font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.04em;text-transform:uppercase;}
+.card .sub{margin:6px 0 26px;color:var(--gris-fonce);font-size:.95rem;}
+form{display:flex;flex-direction:column;gap:16px;}
+.row{display:grid;gap:16px;}
+@media(min-width:620px){.row{grid-template-columns:1fr 1fr;}}
+.f{display:flex;flex-direction:column;gap:7px;}
+label{font-weight:600;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris-fonce);}
+input,select,textarea{font-family:'Outfit',sans-serif;font-size:1rem;color:#0b0b0d;background:var(--creme);border:1px solid #e7e6e3;padding:15px 16px;border-radius:12px;width:100%;transition:border-color .25s,background .25s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rouge);background:#fff;}
+textarea{resize:vertical;min-height:120px;}
+button{margin-top:6px;padding:19px 30px;border:0;border-radius:999px;cursor:pointer;font-family:'Inter Tight','Outfit',sans-serif;font-weight:800;font-size:1.02rem;text-transform:uppercase;letter-spacing:-.01em;color:#fff;
+  background:linear-gradient(180deg,#ff3a45 0%,#d4111c 55%,#b20d17 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px rgba(212,17,28,.35);transition:transform .3s,opacity .3s;}
+button:hover{transform:translateY(-2px);}
+button:disabled{opacity:.6;transform:none;}
+.note{font-size:.82rem;color:var(--gris-fonce);text-align:center;}
+footer{padding:22px var(--gut);border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:#6a6a70;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;}
+footer a:hover{color:#fff;}
+@media(max-width:520px){.logo span{display:none;}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html" class="logo"><img src="assets/images/logo.png" alt="URHUS AUTO"><span><span class="r">URHUS</span> AUTO</span></a>
+  <a href="index.html" class="back">← Retour au site</a>
+</header>
+
+<main>
+  <div class="inner">
+    <p class="kicker">Contact &amp; réservation</p>
+    <h1>Réservez votre <span class="r">nettoyage</span></h1>
+    <p class="intro">Indiquez-nous votre besoin : nous vous recontactons dans les plus brefs délais pour confirmer la prestation, le tarif et le créneau.</p>
+
+    <div class="grid">
+      <div>
+        <div class="ci"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div><h2>Téléphone / WhatsApp</h2><a href="tel:+33635540220">+33 6 35 54 02 20</a></div></div>
+        <div class="ci"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></div>
+          <div><h2>E-mail</h2><a href="mailto:urhusauto@gmail.com">urhusauto@gmail.com</a></div></div>
+        <div class="ci"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div><h2>Zone d'intervention</h2><p>Melun et toute l'Île-de-France · déplacement inclus</p></div></div>
+        <div class="ci"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><h2>Horaires</h2><p>Du lundi au samedi · 08h00 – 19h00</p></div></div>
+        <div class="ci"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+          <div><h2>Instagram</h2><a href="https://instagram.com/urhusauto" target="_blank" rel="noopener">@urhusauto</a></div></div>
+        <a class="wa" href="https://wa.me/33635540220?text=Bonjour%20URHUS%20AUTO%2C%20je%20souhaite%20r%C3%A9server%20un%20nettoyage." target="_blank" rel="noopener">Écrire sur WhatsApp →</a>
+      </div>
+
+      <div class="card">
+        <h2>Formulaire de réservation</h2>
+        <p class="sub">Tous les champs marqués d'un astérisque sont obligatoires.</p>
+        <form id="devisForm" action="https://formspree.io/f/xreddawl" method="POST">
+          <input type="hidden" name="_subject" value="Nouvelle demande de réservation — URHUS AUTO">
+          <div class="row">
+            <div class="f"><label for="nom">Nom complet *</label><input id="nom" type="text" name="nom" autocomplete="name" placeholder="Votre nom" required></div>
+            <div class="f"><label for="tel">Téléphone *</label><input id="tel" type="tel" name="tel" autocomplete="tel" placeholder="Votre numéro" required></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="type">Type de client *</label>
+              <select id="type" name="type" required><option value="">Sélectionnez…</option><option>Particulier</option><option>Professionnel</option></select></div>
+            <div class="f"><label for="prestation">Prestation souhaitée *</label>
+              <select id="prestation" name="prestation" required><option value="">Sélectionnez…</option><option>Formule Express</option><option>Formule Prestige</option><option>Nettoyage de canapé</option><option>Nettoyage de matelas</option><option>Nettoyage de tapis</option><option>Plusieurs prestations</option></select></div>
+          </div>
+          <div class="f"><label for="message">Votre message</label>
+            <textarea id="message" name="message" placeholder="Véhicule, adresse d'intervention, disponibilités…"></textarea></div>
+          <button type="submit">Envoyer ma demande →</button>
+          <p class="note" id="formNote">Vos informations restent strictement confidentielles.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© <span id="y">2026</span> URHUS AUTO — Tous droits réservés.</span>
+  <span><a href="index.html">Accueil</a> · <a href="index.html#formules">Formules</a> · <a href="index.html#faq">FAQ</a></span>
+</footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+// Préremplissage depuis le site : contact.html?prestation=Formule%20Prestige
+(function(){const p=new URLSearchParams(location.search).get('prestation');if(!p)return;const s=document.getElementById('prestation');
+  [...s.options].forEach(o=>{if(o.text===p)s.value=o.value||o.text;});})();
+document.getElementById('devisForm').addEventListener('submit',async function(ev){
+  ev.preventDefault();const note=document.getElementById('formNote'),btn=this.querySelector('button[type=submit]');
+  btn.textContent='Envoi en cours…';btn.disabled=true;
+  try{const res=await fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}});
+    if(!res.ok)throw new Error();
+    note.textContent='✓ Merci, votre demande a bien été reçue. Nous vous recontactons dans les plus brefs délais.';note.style.color='#1a9d4a';note.style.fontWeight='600';this.reset();
+  }catch(e){note.textContent="L'envoi n'a pas abouti. Vous pouvez nous écrire directement sur WhatsApp.";note.style.color='#d4111c';}
+  btn.textContent='Envoyer ma demande →';btn.disabled=false;
+});
+</script>
+</body>
+</html>
