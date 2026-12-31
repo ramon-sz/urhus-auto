@@ -1,0 +1,22 @@
+# Dans Netlify : « Base directory » = fidelite. Seule variable à remplir : ADMIN_CODE (10 caractères au moins).
+[build]
+  publish = "public"
+  command = "npm test"
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/carte"
+  [headers.values]
+    X-Robots-Tag = "noindex"

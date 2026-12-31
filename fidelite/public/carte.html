@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
+<title>Ma carte | URHUS AUTO</title>
+<link rel="icon" href="icone.svg"><link rel="apple-touch-icon" href="icone-180.png"><link rel="stylesheet" href="fidelite.css"><script src="carte.js" defer></script>
+</head>
+<body>
+<main>
+  <h1 hidden>Votre carte</h1>
+  <p class="erreur" role="alert" hidden></p>
+  <div id="contenu" hidden>
+    <section class="carte" aria-label="Carte de fidélité">
+      <div class="haut"><img src="logo.svg" width="442" height="95" alt="URHUS AUTO"><b class="points"></b></div>
+      <ol class="tampons" aria-hidden="true"></ol>
+      <dl><div><dt>Client</dt><dd class="nom"></dd></div><div><dt class="quand"></dt><dd class="cadeau"></dd></div></dl>
+      <div class="qr" role="img" aria-label="Code à montrer à URHUS AUTO"></div>
+    </section>
+    <p class="etat"></p>
+    <a class="bouton blanc wallet" hidden>Ajouter à Apple Wallet</a>
+    <a class="bouton" href="https://urhusauto.fr/formules.html">Réserver un lavage</a>
+    <p class="petit garder"></p>
+    <label class="coche" style="margin-top:22px"><input type="checkbox" id="rappel"><span>Un rappel par mois pour laver ma voiture</span></label>
+  </div>
+</main>
+</body>
+</html>

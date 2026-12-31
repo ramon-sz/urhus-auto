@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
+<title>Gérant | Fidélité URHUS AUTO</title>
+<link rel="icon" href="icone.svg"><link rel="apple-touch-icon" href="icone-180.png"><link rel="stylesheet" href="fidelite.css"><script src="admin.js" defer></script>
+</head>
+<body>
+<main class="large">
+  <div class="logo"><img src="logo.svg" width="442" height="95" alt="URHUS AUTO"></div>
+  <p class="erreur" role="alert" hidden></p>
+  <form id="entree" hidden>
+    <h2>Espace gérant</h2>
+    <label class="champ" style="margin-top:20px">Code<input type="password" name="code" autocomplete="current-password" required></label>
+    <button class="bouton">Entrer</button>
+  </form>
+  <section id="clients" hidden>
+    <h2>Clients</h2>
+    <div class="onglets"><button type="button" data-vue="tous" aria-pressed="true">Tous</button><button type="button" data-vue="du" aria-pressed="false">À relancer</button></div>
+    <label class="champ" style="margin-top:14px">Rechercher<input type="search" id="cherche" placeholder="Prénom ou numéro"></label>
+    <ul class="liste"></ul>
+    <details class="apple"><summary>Apple Wallet : <span id="apple-etat"></span></summary>
+      <ol>
+        <li>Téléchargez le fichier de demande.<button type="button" class="bouton vide" id="csr">Télécharger la demande</button></li>
+        <li>Sur <a class="lien" href="https://developer.apple.com/account/resources/identifiers/list/passTypeId" target="_blank" rel="noopener">votre compte Apple Developer</a>, créez un « Pass Type ID » (par exemple pass.fr.urhusauto.fidelite), puis son certificat avec ce fichier.</li>
+        <li>Déposez ici le fichier .cer donné par Apple.<label class="bouton vide">Choisir le fichier .cer<input type="file" id="cer" accept=".cer,application/pkix-cert,application/x-x509-ca-cert" class="piege"></label></li>
+      </ol>
+    </details>
+  </section>
+  <section id="fiche" class="fiche" hidden></section>
+</main>
+<div class="note" role="status" hidden></div>
+</body>
+</html>
