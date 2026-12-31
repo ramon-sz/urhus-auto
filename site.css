@@ -282,3 +282,74 @@ dialog[open]{animation:monte .38s cubic-bezier(.2,.9,.25,1)}
 /* vidéo d'accueil : le fondu noir ne commence qu'en bas, pour ne pas laisser un grand bloc noir */
 @media(max-width:1200px),(max-aspect-ratio:4/5){.film::after{background:linear-gradient(#000,transparent 14%,transparent 80%,rgba(0,0,0,.5) 94%,#000)}}
 @media(max-width:1200px),(max-aspect-ratio:4/5){.film + .fo-tete{padding-top:clamp(18px,3vw,36px)}}
+
+/* ==== téléphone et tablette : même composition que sur ordinateur ==== */
+.court{display:none}
+@media(max-width:900px){
+  .court{display:inline-flex;margin-left:auto;min-height:42px;padding:0 16px;gap:8px;font-size:17px}
+  .court svg{width:18px;height:18px;flex:none}
+  .court + .menu{margin-left:0}
+  .haut{gap:10px}
+}
+/* trois cartes côte à côte */
+@media(max-width:1100px){
+  .cartes,.cartes.trois{grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,24px);max-width:none}
+  .cartes .carte{border-width:2px;border-radius:clamp(18px,4vw,40px);padding-bottom:clamp(12px,2.4vw,28px)}
+  .cartes .carte h2,.cartes.trois .carte h2{font-size:clamp(14px,4.3vw,38px);white-space:normal}
+  .cartes .carte h2 span{display:block}
+  .cartes .carte h2 br{display:none}
+  .cartes .carte h2::after{height:3px;margin:clamp(7px,1.4vw,16px) auto}
+  .cartes .carte p,.cartes.trois .carte p{min-height:0;padding:0 6px;font-size:clamp(13px,3.3vw,26px)}
+  .cartes .carte p br{display:none}
+  .cartes .carte .prix,.cartes.trois .carte .prix{flex-direction:column;align-items:center;gap:0;margin-top:auto;padding-top:clamp(8px,1.6vw,18px);font-size:clamp(15px,4vw,34px)}
+  .prix strong{font-size:2.3em}
+  .cartes .carte button,.cartes .carte .choix{width:86%;min-height:clamp(44px,7vw,64px);margin-top:clamp(10px,1.8vw,20px);padding:0 4px;border-width:2px;font-size:clamp(12px,3.3vw,25px);text-align:center}
+  .cartes .carte button svg,.cartes .carte .choix svg{display:none}
+}
+/* photo d'accueil : cadrée sur la moitié droite du fichier, où le van est entier ; la souris dessinée en bas du fichier passe sous la bande */
+@media(max-width:760px),(max-width:1100px) and (max-aspect-ratio:4/5){
+  .cover picture img{inset:auto 0 -10.5vw;width:100%;height:auto;aspect-ratio:985/1080;object-position:100% 50%;-webkit-mask:linear-gradient(transparent 3%,rgba(0,0,0,.13) 14%,rgba(0,0,0,.18) 30%,#000 41%);mask:linear-gradient(transparent 3%,rgba(0,0,0,.13) 14%,rgba(0,0,0,.18) 30%,#000 41%)}
+  .cover::before{background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.3) 55%,transparent 80%);bottom:40%;-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent)}
+  .cover::after{height:9%}
+  .souris{display:none}
+}
+@media(min-width:761px) and (max-width:1100px) and (max-aspect-ratio:4/5){
+  .cover{height:134vw;min-height:0}
+  .cover .txt{top:clamp(110px,15vw,150px)}
+  .cover h1{font-size:10.4vw}
+}
+@media(max-width:760px){
+  :root{--gut:16px}
+  .haut .logo img{width:138px}
+  /* accueil : le texte à gauche, le van entier en bas à droite */
+  .cover{height:max(530px,152vw);min-height:0;max-height:none}
+  .cover .txt{top:92px}
+  .cover .sur{font-size:clamp(12px,3.2vw,18px)}
+  .cover h1{margin:12px 0 10px;font-size:clamp(34px,10vw,70px)}
+  .cover p:not(.sur){font-size:clamp(14px,3.8vw,22px)}
+  .cover .btn{margin-top:16px;min-height:50px;font-size:clamp(14px,3.7vw,20px)}
+  .diag{height:19vw;margin-top:-15vw}
+  /* vidéo horizontale, comme sur ordinateur */
+  .film{margin-top:-2vw}
+  .film video{height:66vw}
+  .film::after{background:linear-gradient(#000,transparent 16%,transparent 48%,rgba(0,0,0,.86) 90%,#000)}
+  .film h2{bottom:22px}
+  .film .gros{font-size:clamp(24px,7vw,48px)}
+  .lire{width:64px;height:64px}
+  .gros{font-size:clamp(28px,8.4vw,60px)}
+  .film + .fo-tete{padding-top:44px}
+  .fo-tete{padding-bottom:66px}
+  /* avant et après : les trois ensemble */
+  .preuves{padding:52px 0 56px}
+  .rail{display:grid;gap:8px;overflow:visible}
+  .ba{aspect-ratio:9/15;border-width:2px;border-radius:18px;touch-action:pan-y}
+  .ba b{top:7px;padding:3px 7px;font-size:12px}
+  .ba b:nth-of-type(1){left:6px}.ba b:nth-of-type(2){right:6px}
+  .ba .poignee{width:44px;margin-left:-22px}
+  .ba .poignee svg{width:34px;height:34px;margin:-17px;padding:8px}
+  /* matériel : trois colonnes */
+  .outils ul{grid-template-columns:repeat(3,1fr);gap:8px}
+  .outils li{border-width:2px;border-radius:18px}
+  .outils h2{left:9px;right:6px;bottom:10px;font-size:clamp(14px,4.3vw,28px)}
+}
+@media(max-width:360px){.haut .logo img{width:118px}.court{padding:0 11px;font-size:16px}}

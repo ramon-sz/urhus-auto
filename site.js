@@ -13,7 +13,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.conta
 
 /* ---- vidéos : chargées à l'approche, en pause hors de l'écran ---- */
 const jouer = v => {
-  if (!v.src) v.src = v.dataset.mobile && matchMedia('(max-aspect-ratio: 4/5)').matches ? v.dataset.mobile : v.dataset.src;
+  if (!v.src) v.src = v.dataset.mobile && matchMedia('(min-width: 761px) and (max-aspect-ratio: 4/5)').matches ? v.dataset.mobile : v.dataset.src;
   v.muted = true;
   const p = v.play();
   if (p) p.then(() => bouton(v, false)).catch(() => { if (v.paused && v.dataset.vu) bouton(v, true); });
