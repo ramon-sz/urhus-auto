@@ -38,7 +38,7 @@ const texteRappel = (c, now) => {
 
 export async function creer({ db, env, maintenant = () => Date.now(), push = {}, telecharger = fetch }) {
   const a = await lireApple(db);
-  const base = (env.BASE_URL || env.URL || '').replace(/\/$/, '');
+  const base = (env.BASE_URL || REGLES.adresse).replace(/\/$/, '');
   const lireCarte = async id => (ID.test(id) ? (await db.lire('carte/' + id))?.valeur : null) || null;
   const appareils = async id => Promise.all((await db.liste(`appareil/${id}/`)).map(async k => ({ k, jeton: (await db.lire(k))?.valeur.jeton })));
 
