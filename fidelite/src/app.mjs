@@ -184,7 +184,7 @@ export async function creer({ db, env, maintenant = () => Date.now(), pousser = 
     return json({ erreur: 'Page introuvable.' }, 404);
   }
 
-  // Une fois par jour : rappel aux clients dont le dernier lavage ou rappel date de 2 semaines.
+  // Une fois par jour : rappel aux clients dont le dernier lavage ou rappel date de 4 semaines.
   async function rappels() {
     const now = maintenant(); let envoyes = 0, sansNotif = 0;
     for (const c of await toutes()) {

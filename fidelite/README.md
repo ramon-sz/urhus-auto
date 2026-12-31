@@ -3,7 +3,7 @@
 - `/` : le client crée sa carte. `/carte` : sa carte. `/admin` : le gérant ajoute les points.
 - Ajouter un point : scanner le code du client avec l'appareil photo, ou le chercher dans `/admin`.
 - Les règles (nombre de points, cadeau, délai du rappel) sont dans `src/regles.mjs`.
-- Rappel : 2 semaines après le dernier lavage ou le dernier rappel, seulement si le client l'a accepté. Il part tout seul aux clients qui ont activé les notifications. Le gérant n'a rien à envoyer.
+- Rappel : 4 semaines après le dernier lavage ou le dernier rappel, seulement si le client l'a accepté. Il part tout seul aux clients qui ont activé les notifications. Le gérant n'a rien à envoyer.
 - Sur iPhone (iOS 16.4 ou plus), les notifications demandent d'ajouter la carte à l'écran d'accueil. Aucun compte Apple payant n'est nécessaire.
 
 ## Mise en ligne

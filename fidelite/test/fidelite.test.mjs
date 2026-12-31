@@ -80,24 +80,24 @@ test('notifications : activation, points, cadeau et téléphone perdu', async ()
   for (const k of ['carte/', 'tel/', 'notif/']) assert.deepEqual(await m.db.liste(k), []);
 });
 
-test('rappel : toutes les 2 semaines, et chaque texte est nouveau', async () => {
+test('rappel : toutes les 4 semaines, et chaque texte est nouveau', async () => {
   const m = await monde(), oui = await m.inscrire(), non = await m.inscrire('Léa', '0612345679'), sans = await m.inscrire('Tom', '0612345670');
   await m.activer(oui, tel(1)); await m.activer(non, tel(2));
   await m.appel('POST', `carte/${non.id}/rappel?t=${non.t}`, { valeur: false }); m.recus.length = 0;
   const jours = [];
   for (let j = 0; j < 95; j++) { if ((await (await m.app()).rappels()).envoyes) jours.push(j); m.h.t += JOUR; }
-  assert.deepEqual(jours, [14, 28, 42, 56, 70, 84]); assert.equal(m.recus.length, 6);
+  assert.deepEqual(jours, [28, 56, 84]); assert.equal(m.recus.length, 3);
   assert.ok(m.recus.every((x, i) => x.a.endsWith('tel-1') && x.texte !== m.recus[i - 1]?.texte), JSON.stringify(m.recus));
   assert.equal((await m.gerant('GET', 'rappels')).j.date, m.h.t - JOUR);
   const l = (await m.gerant('GET', 'cartes')).j, de = c => l.find(x => x.id === c.id);
   assert.equal(de(sans).du, true); assert.equal(de(sans).notif, false); assert.equal(de(non).du, false);
-  assert.equal((await m.point(oui)).j.prochain, m.h.t + 14 * JOUR); m.h.t += 13 * JOUR; assert.equal((await (await m.app()).rappels()).envoyes, 0);
+  assert.equal((await m.point(oui)).j.prochain, m.h.t + 28 * JOUR); m.h.t += 27 * JOUR; assert.equal((await (await m.app()).rappels()).envoyes, 0);
   m.h.t += JOUR; assert.equal((await (await m.app()).rappels()).envoyes, 1);
 });
 
 test("rappel : en cas de panne, on réessaie le lendemain", async () => {
   const m = await monde(), c = await m.inscrire(), s = tel(); await m.activer(c, s);
-  m.h.t += 14 * JOUR; m.reponse[s.endpoint] = 'echec';
+  m.h.t += 28 * JOUR; m.reponse[s.endpoint] = 'echec';
   assert.deepEqual(await (await m.app()).rappels(), { envoyes: 0, sansNotif: 1 });
   m.reponse[s.endpoint] = 'ok'; m.h.t += JOUR; assert.equal((await (await m.app()).rappels()).envoyes, 1);
 });
