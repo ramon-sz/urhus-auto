@@ -16,16 +16,10 @@
   </form>
   <section id="clients" hidden>
     <h2>Clients</h2>
+    <p class="petit" style="margin-top:8px">Pour ajouter un point, scannez le code du client avec l'appareil photo, ou cherchez son nom.</p>
     <div class="onglets"><button type="button" data-vue="tous" aria-pressed="true">Tous</button><button type="button" data-vue="du" aria-pressed="false">À relancer</button></div>
     <label class="champ" style="margin-top:14px">Rechercher<input type="search" id="cherche" placeholder="Prénom ou numéro"></label>
     <ul class="liste"></ul>
-    <details class="apple"><summary>Apple Wallet : <span id="apple-etat"></span></summary>
-      <ol>
-        <li>Téléchargez le fichier de demande.<button type="button" class="bouton vide" id="csr">Télécharger la demande</button></li>
-        <li>Sur <a class="lien" href="https://developer.apple.com/account/resources/identifiers/list/passTypeId" target="_blank" rel="noopener">votre compte Apple Developer</a>, créez un « Pass Type ID » (par exemple pass.fr.urhusauto.fidelite), puis son certificat avec ce fichier.</li>
-        <li>Déposez ici le fichier .cer donné par Apple.<label class="bouton vide">Choisir le fichier .cer<input type="file" id="cer" accept=".cer,application/pkix-cert,application/x-x509-ca-cert" class="piege"></label></li>
-      </ol>
-    </details>
   </section>
   <section id="fiche" class="fiche" hidden></section>
 </main>

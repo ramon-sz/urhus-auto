@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
 <title>Ma carte | URHUS AUTO</title>
-<link rel="icon" href="icone.svg"><link rel="apple-touch-icon" href="icone-180.png"><link rel="stylesheet" href="fidelite.css"><script src="carte.js" defer></script>
+<link rel="icon" href="icone.svg"><link rel="apple-touch-icon" href="icone-180.png"><link rel="stylesheet" href="fidelite.css"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="URHUS"><meta name="apple-mobile-web-app-status-bar-style" content="black"><script src="tete.js"></script><script src="carte.js" defer></script>
 </head>
 <body>
 <main>
@@ -17,9 +17,18 @@
       <div class="qr" role="img" aria-label="Code à montrer à URHUS AUTO"></div>
     </section>
     <p class="etat"></p>
-    <a class="bouton blanc wallet" hidden>Ajouter à Apple Wallet</a>
+    <button type="button" class="bouton blanc" id="activer" hidden>Activer les notifications</button>
+    <button type="button" class="bouton vide" id="installer" hidden>Ajouter à l'écran d'accueil</button>
+    <section class="etapes" id="etapes" hidden>
+      <h2>Gardez votre carte sur votre iPhone</h2>
+      <ol>
+        <li>Dans Safari, touchez <b>Partager</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5l4-4 4 4M7 10H5v11h14V10h-2"/></svg></li>
+        <li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>
+        <li>Ouvrez la carte avec la nouvelle icône et activez les notifications.</li>
+      </ol>
+    </section>
     <a class="bouton" href="https://urhusauto.fr/formules.html">Réserver un lavage</a>
-    <p class="petit garder"></p>
+    <p class="petit" id="garder"></p>
     <label class="coche" style="margin-top:22px"><input type="checkbox" id="rappel"><span>Un rappel par mois pour laver ma voiture</span></label>
   </div>
 </main>

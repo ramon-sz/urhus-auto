@@ -9,7 +9,7 @@ const jour = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', mont
 async function api(chemin, o = {}) {
   let r;
   try { r = await fetch('/api/gerant/' + chemin, { ...o, headers: { authorization: 'Bearer ' + encodeURIComponent(code) } }); } catch { throw Object.assign(new Error('Pas de connexion. Réessayez.'), {}); }
-  if (r.ok) return chemin === 'apple/demande' ? r.blob() : r.json();
+  if (r.ok) return r.json();
   const b = await r.json().catch(() => ({}));
   if (r.status === 401) { code = ''; localStorage.removeItem(CLE); montrer('entree'); }
   throw Object.assign(new Error(b.erreur || 'Petit problème. Réessayez.'), { confirmer: b.confirmer });
@@ -22,15 +22,13 @@ async function ouvrir() {
   try {
     if (id) return fiche(await api('carte/' + id));
     cartes = await api('cartes'); liste(); montrer('clients');
-    const a = await api('apple'), j = a.fin && Math.round((a.fin - Date.now()) / 864e5);
-    $('#apple-etat').textContent = !a.type ? 'à installer' : j < 0 ? 'certificat expiré, à renouveler' : j < 45 ? `à renouveler avant le ${jour(a.fin)}` : 'installé';
   } catch (e) { erreur(e.message); }
 }
 
 function liste() {
   const q = $('#cherche').value.trim().toLowerCase(), num = q.replace(/\D/g, '').replace(/^0/, '');
-  // Avec Wallet le rappel part tout seul ; ici, seulement les autres.
-  const aRelancer = cartes.filter(c => c.du && !c.wallet);
+  // Avec les notifications, le rappel part tout seul ; ici, seulement les autres.
+  const aRelancer = cartes.filter(c => c.du && !c.notif);
   $('[data-vue=du]').textContent = `À relancer (${aRelancer.length})`;
   const l = (vue === 'du' ? aRelancer : cartes).filter(c => !q || c.prenom.toLowerCase().includes(q) || (num && c.tel.includes(num)));
   $('.liste').replaceChildren(...l.map(c => {
@@ -54,7 +52,7 @@ function fiche(c) {
     bouton('Tous les clients', 'lien', async () => { location.hash = ''; }),
     h('h2', { textContent: c.prenom, style: 'margin-top:12px' }),
     h('p', { className: 'points' }, String(c.points), h('span', { textContent: `/${c.but}` })),
-    h('p', { className: 'infos', textContent: [`${c.lavages} lavage${c.lavages > 1 ? 's' : ''}`, c.dernierLavage && `le dernier le ${jour(c.dernierLavage)}`, c.wallet ? 'carte dans Apple Wallet' : null].filter(Boolean).join(', ') }),
+    h('p', { className: 'infos', textContent: [`${c.lavages} lavage${c.lavages > 1 ? 's' : ''}`, c.dernierLavage && `le dernier le ${jour(c.dernierLavage)}`, c.notif ? 'notifications activées' : null].filter(Boolean).join(', ') }),
     h('div', { className: 'duo' },
       bouton('Ajouter 1 point', 'bouton', () => agir({ action: 'point' }, 'Point ajouté')),
       pret ? bouton('Cadeau offert', 'bouton blanc', () => confirm(`${c.cadeau} : retirer ${c.but} points ?`) ? agir({ action: 'cadeau' }, 'Cadeau enregistré') : null)
@@ -72,7 +70,5 @@ function fiche(c) {
 $('#entree').onsubmit = e => { e.preventDefault(); code = e.target.code.value.trim(); localStorage.setItem(CLE, code); e.target.reset(); ouvrir(); };
 $('#cherche').oninput = liste;
 document.querySelectorAll('[data-vue]').forEach(b => { b.onclick = () => { vue = b.dataset.vue; document.querySelectorAll('[data-vue]').forEach(x => x.setAttribute('aria-pressed', x === b)); liste(); }; });
-$('#csr').onclick = async () => { try { const a = h('a', { href: URL.createObjectURL(await api('apple/demande')), download: 'urhus.certSigningRequest' }); a.click(); } catch (e) { erreur(e.message); } };
-$('#cer').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; erreur(); try { await api('apple', { method: 'POST', body: f }); note('Apple Wallet est installé'); ouvrir(); } catch (x) { erreur(x.message); } };
 addEventListener('hashchange', ouvrir);
 ouvrir();
