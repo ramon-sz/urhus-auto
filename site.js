@@ -42,6 +42,7 @@ $$('.ba').forEach(ba => {
   const poser = n => { x = Math.max(4, Math.min(96, n)); ba.style.setProperty('--x', x + '%'); p.setAttribute('aria-valuenow', Math.round(x)); };
   const suivre = e => { const r = ba.getBoundingClientRect(); poser((e.clientX - r.left) / r.width * 100); };
   ba.addEventListener('pointerdown', e => {
+    if (e.target.closest('.lire')) return;
     if (e.pointerType !== 'mouse' && !e.target.closest('.poignee')) return;   // au doigt : la poignée, pour laisser défiler
     actif = e.pointerId; ba.setPointerCapture(actif); suivre(e);
   });

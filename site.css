@@ -111,7 +111,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .preuves .gros{padding:0 var(--gut);margin-bottom:clamp(26px,3vw,48px)}
 .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,30px);padding:4px var(--gut)}
 .ba{--x:50%;position:relative;aspect-ratio:3/4;border-radius:26px;overflow:hidden;border:3px solid var(--rouge);background:#111;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba img,.ba video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .lire{inset:auto auto 12px 50%;translate:-50% 0;transform:none;margin:0;width:44px;height:44px;z-index:2}
+.ba .lire svg{width:18px;height:18px;margin-left:3px}
 .ba .apres{clip-path:inset(0 0 0 var(--x))}
 .ba b{position:absolute;top:16px;padding:6px 14px;border-radius:99px;background:rgba(0,0,0,.74);font:italic 600 18px/1.2 var(--ital);pointer-events:none}
 .ba b:nth-of-type(1){left:16px}.ba b:nth-of-type(2){right:16px;background:var(--rouge)}
