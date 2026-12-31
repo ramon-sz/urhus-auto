@@ -363,3 +363,21 @@ dialog[open]{animation:monte .38s cubic-bezier(.2,.9,.25,1)}
 .presta + .cartes{margin-top:0}
 @media(max-width:760px){.presta{margin:-30px auto 20px}.presta label{min-height:44px}}
 @media(max-width:360px){.choix label{padding:8px 10px;gap:5px;font-size:14px}.choix small{font-size:12px}}
+
+/* ==== carte de fidélité ==== */
+.fidelite{display:grid;grid-template-columns:1fr minmax(0,560px);align-items:center;gap:clamp(30px,6vw,110px);padding:clamp(20px,3vw,50px) var(--gut) clamp(70px,9vw,150px);scroll-margin-top:90px}
+.fidelite .gros span{color:var(--rouge)}
+.fidelite .mots p{max-width:30ch;margin:clamp(14px,1.6vw,26px) 0 clamp(24px,2.6vw,42px);font-size:clamp(17px,1.5vw,24px);text-wrap:pretty}
+.fid-carte{padding:clamp(20px,2.4vw,36px);border:3px solid var(--rouge);border-radius:clamp(26px,2.6vw,40px);background:#000;box-shadow:0 0 34px rgba(250,5,16,.45)}
+.fid-carte div{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fid-carte img{width:clamp(130px,13vw,200px);height:auto}
+.fid-carte b{font:italic 900 clamp(34px,3.4vw,54px)/1 var(--ital)}
+.fid-carte ol{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1vw,14px);margin:clamp(22px,2.6vw,38px) 0;padding:0;list-style:none}
+.fid-carte li{display:grid;place-items:center;aspect-ratio:1;border:3px solid #5b5b61;border-radius:50%;color:#85858c}
+.fid-carte li.oui{border-color:var(--rouge);background:#eb0410;color:#fff;box-shadow:0 0 16px rgba(250,5,16,.6)}
+.fid-carte li svg{width:52%;height:52%}
+.fid-carte p{font-weight:700;font-size:clamp(17px,1.4vw,21px)}
+.fid-carte p span{display:block;color:var(--gris);font-weight:500;font-size:14px}
+@media(max-width:760px){.fidelite{grid-template-columns:1fr;gap:34px;padding:8px var(--gut) 60px}}
+@media(min-width:761px) and (max-width:1200px){.fidelite{grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px)}.fidelite .gros{font-size:clamp(34px,5vw,60px)}}
+@media(min-width:901px) and (max-width:1080px){.haut{gap:20px}.haut nav{gap:20px}.haut nav a:not(.rdv){font-size:16px}.haut .rdv{gap:9px;padding:0 16px;font-size:17px}.haut .rdv svg{flex:none}}
