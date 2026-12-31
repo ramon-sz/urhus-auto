@@ -23,7 +23,7 @@ async function ouvrir() {
     if (id) return fiche(await api('carte/' + id));
     cartes = await api('cartes'); liste(); montrer('clients');
     const r = await api('rappels');
-    $('#auto').textContent = r.date ? `Dernier envoi automatique : le ${jour(r.date)}, ${r.envoyes} rappel${r.envoyes > 1 ? 's' : ''}.` : 'Les rappels partent automatiquement chaque matin, vers 10h.';
+    $('#auto').textContent = 'Rappel automatique toutes les 2 semaines, pour les clients qui ont activé les notifications.' + (r.date ? ` Dernière vérification du système : le ${jour(r.date)}.` : '');
   } catch (e) { erreur(e.message); }
 }
 

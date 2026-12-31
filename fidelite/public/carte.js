@@ -38,7 +38,7 @@ function etat() {
   const p = possible ? Notification.permission : '';
   $('#etapes').hidden = !(iphone && !icone);
   $('#activer').hidden = p !== 'default' || !$('#etapes').hidden;
-  $('#garder').textContent = !$('#etapes').hidden ? '' : p === 'default' ? 'Pour recevoir vos points et votre rappel du mois, activez les notifications.' : p === 'granted' ? 'Notifications activées : vos points et votre rappel du mois arrivent ici.'
+  $('#garder').textContent = !$('#etapes').hidden ? '' : p === 'default' ? 'Pour recevoir vos points et vos rappels, activez les notifications.' : p === 'granted' ? 'Notifications activées : vos points et vos rappels arrivent ici.'
     : p === 'denied' ? "Les notifications sont bloquées. Autorisez-les dans les réglages de votre téléphone." : "Gardez cette page dans vos favoris : c'est votre carte.";
 }
 $('#activer').onclick = async e => {

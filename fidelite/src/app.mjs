@@ -29,7 +29,7 @@ const texteRappel = (c, now) => {
   const m = mois(now), de = /^[ao]/.test(m) ? "d'" : 'de ', n = REGLES.but - c.points, reste = `${n} point${n > 1 ? 's' : ''}`;
   const t = n <= 0
     ? [`Votre cadeau vous attend : ${REGLES.cadeau.toLowerCase()}. Réservez votre lavage ${de}${m}.`, `Pensez à votre cadeau : ${REGLES.cadeau.toLowerCase()} à votre prochain lavage.`]
-    : [`C'est le moment du lavage ${de}${m}. Encore ${reste} avant votre cadeau.`, `Un mois déjà : votre voiture a besoin d'un lavage. Encore ${reste} avant votre cadeau.`];
+    : [`C'est le moment du lavage ${de}${m}. Encore ${reste} avant votre cadeau.`, `Votre voiture a besoin d'un lavage ? C'est le bon moment. Encore ${reste} avant votre cadeau.`];
   return t[0] === c.dernierTexte ? t[1] : t[0];
 };
 
@@ -147,7 +147,7 @@ export async function creer({ db, env, maintenant = () => Date.now(), pousser = 
     await db.ecrire(k, s);
     if (b.nouveau !== true) return json({ ok: true });
     await modifier(db, 'carte/' + c.id, x => ({ ...x, rappel: true, accord: maintenant() }));
-    return json({ ok: true, essai: await notifier(c, 'Notifications activées', 'Vous recevrez ici vos points et votre rappel du mois.') > 0 });
+    return json({ ok: true, essai: await notifier(c, 'Notifications activées', 'Vous recevrez ici vos points et vos rappels.') > 0 });
   }
 
   async function repondre(req) {
@@ -184,7 +184,7 @@ export async function creer({ db, env, maintenant = () => Date.now(), pousser = 
     return json({ erreur: 'Page introuvable.' }, 404);
   }
 
-  // Une fois par jour : rappel aux clients dont le dernier lavage ou rappel date de 30 jours.
+  // Une fois par jour : rappel aux clients dont le dernier lavage ou rappel date de 2 semaines.
   async function rappels() {
     const now = maintenant(); let envoyes = 0, sansNotif = 0;
     for (const c of await toutes()) {
