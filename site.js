@@ -111,9 +111,9 @@ if (dlg) {
   };
   const total = () => {
     const k = f.formule.value, veh = $('[name=vehicule]:checked', f), opts = $$('.coche input:checked', f);
-    const t = PRIX[k] + +veh.value + opts.reduce((s, o) => s + +o.value, 0);
+    const ext = +f.prestation.value, t = PRIX[k] + ext + +veh.value + opts.reduce((s, o) => s + +o.value, 0);
     $('.total span', f).textContent = t + ' €';
-    const lignes = [`Formule ${NOM[k]}`, `Véhicule : ${veh.nextSibling.textContent}`, ...opts.map(o => o.nextSibling.textContent)];
+    const lignes = [`Formule ${NOM[k]}`, `Prestation : ${ext ? 'intérieur + extérieur' : 'intérieur'}`, `Véhicule : ${veh.nextSibling.textContent}`, ...opts.map(o => o.nextSibling.textContent)];
     if (date) lignes.push(`Date : ${dit(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`);
     lien.href = 'https://wa.me/33635540220?text=' + encodeURIComponent(`Bonjour URHUS AUTO, je souhaite réserver un nettoyage :\n${lignes.map(l => '• ' + l).join('\n')}\n\nÀ partir de ${t} €. Quel horaire est disponible ?`);
     $('span', lien).textContent = date ? `Réserver le ${dit(date, { day: 'numeric', month: 'long' })}` : 'Réserver sur WhatsApp';
@@ -123,12 +123,20 @@ if (dlg) {
 
   jours.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; date = new Date(vue.getFullYear(), vue.getMonth(), +b.dataset.j); calendrier(); total(); $(`[data-j="${b.dataset.j}"]`, jours).focus({ preventScroll: true }); });
   [avant, apres].forEach(b => b.addEventListener('click', () => { vue = new Date(vue.getFullYear(), vue.getMonth() + +b.dataset.m, 1); calendrier(); }));
-  f.addEventListener('change', total);
+  // intérieur, ou intérieur + extérieur : le choix de la page et celui de la réservation restent d'accord
+  const presta = $$('[name=presta]');
+  const prestation = v => {
+    presta.forEach(r => { r.checked = r.value === v; }); f.prestation.value = v;
+    $$('[data-prix]').forEach(s => { s.textContent = +s.dataset.prix + +v + ' €'; });
+    $$('.carte p').forEach(p => { const [int, ext] = $$('span', p); if (ext) { int.hidden = +v > 0; ext.hidden = !+v; } });
+  };
+  presta.forEach(r => r.addEventListener('change', () => { prestation(r.value); total(); }));
+  f.addEventListener('change', e => { if (e.target.name === 'prestation') prestation(e.target.value); total(); });
   $('.fermer', dlg).addEventListener('click', fermer);
   dlg.addEventListener('click', e => { if (e.target === dlg) fermer(); });
   $$('[data-formule]').forEach(b => b.addEventListener('click', () => montrer(b.dataset.formule)));
   $$('[data-resa]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); montrer(); }));
-  calendrier(); total();
+  prestation(($('[name=presta]:checked') || f.prestation).value); calendrier(); total();
   if (location.hash === '#reserver') montrer();
 }
 

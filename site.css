@@ -353,3 +353,13 @@ dialog[open]{animation:monte .38s cubic-bezier(.2,.9,.25,1)}
   .outils h2{left:9px;right:6px;bottom:10px;font-size:clamp(14px,4.3vw,28px)}
 }
 @media(max-width:360px){.haut .logo img{width:118px}.court{padding:0 11px;font-size:16px}}
+
+/* ==== formules : intérieur, ou intérieur + extérieur ==== */
+.presta{position:relative;z-index:1;display:flex;width:max-content;max-width:100%;margin:-50px auto clamp(22px,2.4vw,36px);padding:4px;border:3px solid var(--rouge);border-radius:99px;background:#000;box-shadow:0 0 22px rgba(250,5,16,.5)}
+.presta label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 clamp(18px,2.4vw,34px);border-radius:99px;font:italic 600 clamp(17px,1.6vw,23px)/1 var(--ital);white-space:nowrap;cursor:pointer;transition:background .2s}
+.presta input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.presta label:has(:checked){background:#eb0410}
+.presta label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.presta + .cartes{margin-top:0}
+@media(max-width:760px){.presta{margin:-30px auto 20px}.presta label{min-height:44px}}
+@media(max-width:360px){.choix label{padding:8px 10px;gap:5px;font-size:14px}.choix small{font-size:12px}}

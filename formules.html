@@ -18,7 +18,7 @@
 <link rel="icon" href="assets/images/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/images/icone-180.png">
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 <header class="haut">
@@ -38,19 +38,23 @@
   <h1 class="ital">Nos <span>formules</span><svg class="virgule" viewBox="0 0 520 58" aria-hidden="true"><path fill="#fa0510" d="M0 57C110 18 270-4 520 3 300 10 150 26 0 57z"/></svg></h1>
 </section>
 <section class="offres">
+  <fieldset class="presta"><legend class="sr">Prestation voiture</legend>
+    <label><input type="radio" name="presta" value="0" checked>Intérieur</label>
+    <label><input type="radio" name="presta" value="20">Intérieur + extérieur</label>
+  </fieldset>
   <div class="cartes trois">
     <article class="carte">
       <img src="assets/images/interieur.webp" width="1300" height="867" alt="Intérieur de voiture propre, côté conducteur">
       <h2>Formule <span>Express</span></h2>
-      <p>Nettoyage intérieur</p>
-      <div class="prix">Dès <strong>110 €</strong></div>
+      <p><span>Nettoyage intérieur</span><span hidden>Nettoyage intérieur + lavage extérieur</span></p>
+      <div class="prix">Dès <strong data-prix="110">110 €</strong></div>
       <button type="button" data-formule="express">Choisir cette formule <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
     </article>
     <article class="carte p">
       <img src="assets/images/sieges.webp" width="1300" height="867" alt="Sièges de voiture après shampooing">
       <h2>Formule <span>Prestige</span></h2>
-      <p>Nettoyage intérieur + <br>shampooing sièges</p>
-      <div class="prix">Dès <strong>130 €</strong></div>
+      <p><span>Nettoyage intérieur + <br>shampooing sièges</span><span hidden>Intérieur, shampooing sièges + extérieur et jantes</span></p>
+      <div class="prix">Dès <strong data-prix="130">130 €</strong></div>
       <button type="button" data-formule="prestige">Choisir cette formule <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
     </article>
     <article class="carte">
@@ -71,6 +75,10 @@
       <fieldset><legend>Formule</legend><div class="choix">
         <label><input type="radio" name="formule" value="express" checked>Express<small>110 €</small></label>
         <label><input type="radio" name="formule" value="prestige">Prestige<small>130 €</small></label>
+      </div></fieldset>
+      <fieldset><legend>Prestation</legend><div class="choix">
+        <label><input type="radio" name="prestation" value="0" checked>Intérieur<small>inclus</small></label>
+        <label><input type="radio" name="prestation" value="20">Avec extérieur<small>+20 €</small></label>
       </div></fieldset>
       <fieldset><legend>Véhicule</legend><div class="choix">
         <label><input type="radio" name="vehicule" value="0" checked>Citadine<small>inclus</small></label>
@@ -102,6 +110,6 @@
   <a href="materiel.html">Notre matériel</a>
   <small>Lundi au samedi, 8h à 19h</small>
 </footer>
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>
