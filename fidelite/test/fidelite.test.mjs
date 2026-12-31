@@ -88,16 +88,16 @@ test('rappel : une fois par mois, et chaque texte est nouveau', async () => {
   for (let j = 0; j < 95; j++) { if ((await (await m.app()).rappels()).envoyes) jours.push(j); m.h.t += JOUR; }
   assert.deepEqual(jours, [30, 60, 90]); assert.equal(m.recus.length, 3);
   assert.ok(m.recus.every((x, i) => x.a.endsWith('tel-1') && x.texte !== m.recus[i - 1]?.texte), JSON.stringify(m.recus));
+  assert.equal((await m.gerant('GET', 'rappels')).j.date, m.h.t - JOUR);
   const l = (await m.gerant('GET', 'cartes')).j, de = c => l.find(x => x.id === c.id);
   assert.equal(de(sans).du, true); assert.equal(de(sans).notif, false); assert.equal(de(non).du, false);
-  assert.equal((await m.gerant('POST', 'carte/' + sans.id, { action: 'relance' })).j.du, false);
-  await m.point(oui); m.h.t += 29 * JOUR; assert.equal((await (await m.app()).rappels()).envoyes, 0);
+  assert.equal((await m.point(oui)).j.prochain, m.h.t + 30 * JOUR); m.h.t += 29 * JOUR; assert.equal((await (await m.app()).rappels()).envoyes, 0);
   m.h.t += JOUR; assert.equal((await (await m.app()).rappels()).envoyes, 1);
 });
 
 test("rappel : en cas de panne, on réessaie le lendemain", async () => {
   const m = await monde(), c = await m.inscrire(), s = tel(); await m.activer(c, s);
   m.h.t += 30 * JOUR; m.reponse[s.endpoint] = 'echec';
-  assert.deepEqual(await (await m.app()).rappels(), { envoyes: 0, aRelancer: 1 });
+  assert.deepEqual(await (await m.app()).rappels(), { envoyes: 0, sansNotif: 1 });
   m.reponse[s.endpoint] = 'ok'; m.h.t += JOUR; assert.equal((await (await m.app()).rappels()).envoyes, 1);
 });

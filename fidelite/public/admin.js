@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s), CLE = 'urhus-gerant';
-let code = localStorage.getItem(CLE) || '', cartes = [], vue = 'tous';
+let code = localStorage.getItem(CLE) || '', cartes = [];
 const h = (n, p = {}, ...e) => { const x = Object.assign(document.createElement(n), p); x.append(...e.filter(v => v != null)); return x; };
 const erreur = m => { $('.erreur').textContent = m || ''; $('.erreur').hidden = !m; if (m) scrollTo(0, 0); };
 let minuteur; const note = m => { $('.note').textContent = m; $('.note').hidden = false; clearTimeout(minuteur); minuteur = setTimeout(() => { $('.note').hidden = true; }, 3000); };
@@ -22,21 +22,20 @@ async function ouvrir() {
   try {
     if (id) return fiche(await api('carte/' + id));
     cartes = await api('cartes'); liste(); montrer('clients');
+    const r = await api('rappels');
+    $('#auto').textContent = r.date ? `Dernier envoi automatique : le ${jour(r.date)}, ${r.envoyes} rappel${r.envoyes > 1 ? 's' : ''}.` : 'Les rappels partent automatiquement chaque matin, vers 10h.';
   } catch (e) { erreur(e.message); }
 }
 
 function liste() {
   const q = $('#cherche').value.trim().toLowerCase(), num = q.replace(/\D/g, '').replace(/^0/, '');
-  // Avec les notifications, le rappel part tout seul ; ici, seulement les autres.
-  const aRelancer = cartes.filter(c => c.du && !c.notif);
-  $('[data-vue=du]').textContent = `À relancer (${aRelancer.length})`;
-  const l = (vue === 'du' ? aRelancer : cartes).filter(c => !q || c.prenom.toLowerCase().includes(q) || (num && c.tel.includes(num)));
+  const l = cartes.filter(c => !q || c.prenom.toLowerCase().includes(q) || (num && c.tel.includes(num)));
   $('.liste').replaceChildren(...l.map(c => {
     const b = h('button', { type: 'button', className: c.points >= c.but ? 'pret' : '' }, h('span', {}, c.prenom, h('small', { textContent: c.points >= c.but ? 'Cadeau à offrir' : c.dernierLavage ? `Dernier lavage le ${jour(c.dernierLavage)}` : 'Pas encore de lavage' })), h('b', { textContent: `${c.points}/${c.but}` }));
     b.onclick = () => { location.hash = c.id; };
     return h('li', {}, b);
   }));
-  if (!l.length) $('.liste').append(h('li', { className: 'vide-liste', textContent: q ? 'Aucun client trouvé.' : vue === 'du' ? "Personne à relancer aujourd'hui." : 'Aucun client pour le moment. Partagez le lien de votre carte de fidélité.' }));
+  if (!l.length) $('.liste').append(h('li', { className: 'vide-liste', textContent: q ? 'Aucun client trouvé.' : 'Aucun client pour le moment. Partagez le lien de votre carte de fidélité.' }));
 }
 
 function fiche(c) {
@@ -46,7 +45,7 @@ function fiche(c) {
     catch (e) { if (e.confirmer) { if (confirm(e.message + ' En ajouter un autre ?')) return agir({ ...corps, confirme: true }, ok); } else erreur(e.message); }
   };
   const bouton = (t, cl, f) => { const b = h('button', { type: 'button', className: cl, textContent: t }); b.onclick = async () => { b.disabled = true; await f(); b.disabled = false; }; return b; };
-  const wa = (t, cl, texte, f) => { const a = h('a', { className: cl, textContent: t, href: `https://wa.me/${c.tel}?text=${encodeURIComponent(texte)}`, target: '_blank', rel: 'noopener' }); if (f) a.onclick = () => { setTimeout(f, 300); }; return a; };
+  const wa = (t, cl, texte) => h('a', { className: cl, textContent: t, href: `https://wa.me/${c.tel}?text=${encodeURIComponent(texte)}`, target: '_blank', rel: 'noopener' });
   const pret = c.points >= c.but;
   $('#fiche').replaceChildren(...[
     bouton('Tous les clients', 'lien', async () => { location.hash = ''; }),
@@ -55,10 +54,10 @@ function fiche(c) {
     h('p', { className: 'infos', textContent: [`${c.lavages} lavage${c.lavages > 1 ? 's' : ''}`, c.dernierLavage && `le dernier le ${jour(c.dernierLavage)}`, c.notif ? 'notifications activées' : null].filter(Boolean).join(', ') }),
     h('div', { className: 'duo' },
       bouton('Ajouter 1 point', 'bouton', () => agir({ action: 'point' }, 'Point ajouté')),
-      pret ? bouton('Cadeau offert', 'bouton blanc', () => confirm(`${c.cadeau} : retirer ${c.but} points ?`) ? agir({ action: 'cadeau' }, 'Cadeau enregistré') : null)
-        : c.rappel ? wa('Rappeler sur WhatsApp', 'bouton vide', `Bonjour ${c.prenom}, c'est URHUS AUTO. ${c.texte} Pour réserver : https://urhusauto.fr/formules.html`, () => agir({ action: 'relance' })) : null),
-    pret && c.rappel ? h('div', { style: 'margin-top:12px' }, wa('Rappeler sur WhatsApp', 'bouton vide', `Bonjour ${c.prenom}, c'est URHUS AUTO. ${c.texte} Pour réserver : https://urhusauto.fr/formules.html`, () => agir({ action: 'relance' }))) : null,
-    c.rappel ? null : h('p', { className: 'petit', textContent: "Ce client n'a pas demandé de rappel." }),
+      pret ? bouton('Cadeau offert', 'bouton blanc', () => confirm(`${c.cadeau} : retirer ${c.but} points ?`) ? agir({ action: 'cadeau' }, 'Cadeau enregistré') : null) : null),
+    h('p', { className: 'petit', textContent: !c.rappel ? "Ce client n'a pas demandé de rappel."
+      : c.notif ? (c.du ? 'Rappel automatique au prochain envoi, vers 10h.' : `Prochain rappel automatique : le ${jour(c.prochain)}.`)
+        : 'Rappel pas encore actif : ce client doit activer les notifications sur sa carte.' }),
     h('div', { className: 'rangee' },
       c.annulable ? bouton('Annuler le dernier point', 'lien', () => agir({ action: 'annuler' }, 'Point retiré')) : null,
       wa('Envoyer le lien de sa carte', 'lien', `Bonjour ${c.prenom}, voici votre carte de fidélité URHUS AUTO : ${c.lien}`),
@@ -69,6 +68,5 @@ function fiche(c) {
 
 $('#entree').onsubmit = e => { e.preventDefault(); code = e.target.code.value.trim(); localStorage.setItem(CLE, code); e.target.reset(); ouvrir(); };
 $('#cherche').oninput = liste;
-document.querySelectorAll('[data-vue]').forEach(b => { b.onclick = () => { vue = b.dataset.vue; document.querySelectorAll('[data-vue]').forEach(x => x.setAttribute('aria-pressed', x === b)); liste(); }; });
 addEventListener('hashchange', ouvrir);
 ouvrir();

@@ -39,8 +39,6 @@ input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{o
 .qr{width:176px;margin:22px auto 0;padding:13px;border-radius:16px;background:#fff}.qr svg{display:block;width:100%;height:auto}
 .etat{margin:22px 0;font:italic 600 21px/1.25 var(--ital);text-wrap:balance}
 /* gérant */
-.onglets{display:flex;gap:8px;margin:18px 0 6px}.onglets button{flex:1;min-height:46px;border:2px solid var(--trait);border-radius:99px;background:#000;color:#fff;font:600 15px var(--droit);cursor:pointer}
-.onglets [aria-pressed=true]{border-color:var(--plein);background:var(--plein)}
 .liste{margin:0;padding:0;list-style:none}.liste button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:70px;padding:10px 2px;border:0;border-bottom:1px solid var(--trait);background:none;color:#fff;font:600 17px/1.35 var(--droit);text-align:left;cursor:pointer}
 .liste small{display:block;color:var(--gris);font-size:14px;font-weight:500}.liste b{flex:none;font:italic 900 26px var(--ital);font-variant-numeric:tabular-nums}.liste .pret b{color:#ff4850}
 .vide-liste{padding:26px 0;color:var(--gris)}

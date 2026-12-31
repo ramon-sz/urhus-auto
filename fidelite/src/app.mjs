@@ -103,8 +103,6 @@ export async function creer({ db, env, maintenant = () => Date.now(), pousser = 
       } else if (b.action === 'cadeau') {
         if (c.points < REGLES.but) { refus = { erreur: 'Pas encore assez de points.' }; return; }
         c.points -= REGLES.but; c.cadeaux++; c.avant = null;
-      } else if (b.action === 'relance') {
-        c.dernierRappel = now;
       } else if (b.action === 'rappel') {
         c.rappel = b.valeur === true; c.accord = c.rappel ? now : null;
       } else { refus = { erreur: 'Action inconnue.' }; return; }
@@ -120,7 +118,7 @@ export async function creer({ db, env, maintenant = () => Date.now(), pousser = 
   }
 
   const aNotif = async id => (await db.liste(`notif/${id}/`)).length > 0;
-  const fiche = (c, now, notif) => ({ ...publique(c), tel: c.tel, lavages: c.lavages, dernierLavage: c.dernierLavage, annulable: !!c.avant, notif, lien: base + lien(c), du: du(c, now), texte: texteRappel(c, now) });
+  const fiche = (c, now, notif) => ({ ...publique(c), tel: c.tel, lavages: c.lavages, dernierLavage: c.dernierLavage, annulable: !!c.avant, notif, lien: base + lien(c), du: du(c, now), prochain: c.rappel ? echeance(c) : null });
 
   async function toutes() {
     const l = await Promise.all((await db.liste('carte/')).map(async k => (await db.lire(k))?.valeur));
@@ -171,6 +169,7 @@ export async function creer({ db, env, maintenant = () => Date.now(), pousser = 
       const non = await gerant(req);
       if (non) return non;
       const now = maintenant();
+      if (p[1] === 'rappels') return json((await db.lire('rappels-etat'))?.valeur || {});
       if (p[1] === 'cartes') {
         const l = await toutes(), avec = new Set((await db.liste('notif/')).map(k => k.split('/')[1]));
         return json(l.sort((x, y) => y.maj - x.maj).map(c => fiche(c, now, avec.has(c.id))));
@@ -187,15 +186,16 @@ export async function creer({ db, env, maintenant = () => Date.now(), pousser = 
 
   // Une fois par jour : rappel aux clients dont le dernier lavage ou rappel date de 30 jours.
   async function rappels() {
-    const now = maintenant(); let envoyes = 0, aRelancer = 0;
+    const now = maintenant(); let envoyes = 0, sansNotif = 0;
     for (const c of await toutes()) {
       if (!du(c, now)) continue;
       const texte = texteRappel(c, now);
       if (await notifier(c, 'URHUS AUTO', texte)) { envoyes++; await modifier(db, 'carte/' + c.id, x => ({ ...x, dernierTexte: texte, dernierRappel: now })); }
-      else aRelancer++;       // pas de notification possible : à écrire sur WhatsApp, depuis la page du gérant
+      else sansNotif++;       // notifications pas activées, ou panne : on réessaie demain
     }
     for (const k of await db.liste('frein/')) await db.effacer(k);
-    return { envoyes, aRelancer };
+    await db.ecrire('rappels-etat', { date: now, envoyes });
+    return { envoyes, sansNotif };
   }
 
   return {
